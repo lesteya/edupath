@@ -1,0 +1,8 @@
+from django.conf import settings
+from django.db import models
+
+from courses.models import Lesson
+
+
+class CodingLab(models.Model):
+    lesson = models.OneToOneField(Lesson, on_delete=models.CASCADE, related_name="coding_lab")
