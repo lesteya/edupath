@@ -1,0 +1,8 @@
+from django.conf import settings
+from django.db import models
+
+from courses.models import Course, Module
+
+
+class Cohort(models.Model):
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="cohorts")
