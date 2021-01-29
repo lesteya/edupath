@@ -6,3 +6,9 @@ class Course(models.Model):
     LEVEL_BEGINNER = "beginner"
     LEVEL_INTERMEDIATE = "intermediate"
     LEVEL_ADVANCED = "advanced"
+
+    LEVEL_CHOICES = [
+        (LEVEL_BEGINNER, "Beginner"),
+        (LEVEL_INTERMEDIATE, "Intermediate"),
+        (LEVEL_ADVANCED, "Advanced"),
+    ]
