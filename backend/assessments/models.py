@@ -1,0 +1,8 @@
+from django.conf import settings
+from django.db import models
+
+from courses.models import Module
+
+
+class Quiz(models.Model):
+    module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name="quizzes")
