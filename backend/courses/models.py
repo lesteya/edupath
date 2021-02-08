@@ -12,3 +12,5 @@ class Course(models.Model):
         (LEVEL_INTERMEDIATE, "Intermediate"),
         (LEVEL_ADVANCED, "Advanced"),
     ]
+
+    slug = models.SlugField(unique=True, max_length=120)
