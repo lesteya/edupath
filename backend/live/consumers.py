@@ -1,0 +1,24 @@
+from channels.db import database_sync_to_async
+from channels.generic.websocket import AsyncJsonWebsocketConsumer
+
+from courses.models import Course
+from .models import QAMessage
+from .presence import join_room, leave_room
+
+
+class CourseQAConsumer(AsyncJsonWebsocketConsumer):
+    async def connect(self):
+        self.course_slug = self.scope["url_route"]["kwargs"]["course_slug"]
+        self.group_name = f"course_qa_{self.course_slug}"
+        user = self.scope.get("user")
+        if not user or not user.is_authenticated:
+            await self.close(code=4401)
+            return
+
+        await self.channel_layer.group_add(self.group_name, self.channel_name)
+        await self.accept()
+        members = await database_sync_to_async(join_room)(self.course_slug, user.username)
+        await self.channel_layer.group_send(
+            self.group_name,
+            {"type": "presence.update", "members": members},
+        )
