@@ -6,3 +6,4 @@ from courses.models import Module
 
 class Quiz(models.Model):
     module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name="quizzes")
+    title = models.CharField(max_length=180)
