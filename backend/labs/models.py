@@ -8,3 +8,4 @@ class CodingLab(models.Model):
     lesson = models.OneToOneField(Lesson, on_delete=models.CASCADE, related_name="coding_lab")
     language = models.CharField(max_length=24, default="python")
     starter_code = models.TextField()
+    time_limit_ms = models.PositiveIntegerField(default=2000)
