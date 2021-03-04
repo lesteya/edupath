@@ -8,3 +8,4 @@ class Cohort(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="cohorts")
     code = models.CharField(max_length=32, unique=True)
     name = models.CharField(max_length=140)
+    starts_at = models.DateField()
