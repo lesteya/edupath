@@ -16,3 +16,4 @@ class Course(models.Model):
     slug = models.SlugField(unique=True, max_length=120)
     title = models.CharField(max_length=200)
     subtitle = models.CharField(max_length=280, blank=True)
+    description = models.TextField(blank=True)
