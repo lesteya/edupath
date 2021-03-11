@@ -9,3 +9,4 @@ class CodingLab(models.Model):
     language = models.CharField(max_length=24, default="python")
     starter_code = models.TextField()
     time_limit_ms = models.PositiveIntegerField(default=2000)
+    memory_limit_mb = models.PositiveIntegerField(default=128)
