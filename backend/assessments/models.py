@@ -8,3 +8,4 @@ class Quiz(models.Model):
     module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name="quizzes")
     title = models.CharField(max_length=180)
     time_limit_minutes = models.PositiveSmallIntegerField(default=20)
+    pass_score_percent = models.PositiveSmallIntegerField(default=70)
