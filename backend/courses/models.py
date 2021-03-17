@@ -17,3 +17,4 @@ class Course(models.Model):
     title = models.CharField(max_length=200)
     subtitle = models.CharField(max_length=280, blank=True)
     description = models.TextField(blank=True)
+    level = models.CharField(max_length=20, choices=LEVEL_CHOICES, default=LEVEL_BEGINNER)
