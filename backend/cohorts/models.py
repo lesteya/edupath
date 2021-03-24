@@ -9,3 +9,4 @@ class Cohort(models.Model):
     code = models.CharField(max_length=32, unique=True)
     name = models.CharField(max_length=140)
     starts_at = models.DateField()
+    ends_at = models.DateField()
