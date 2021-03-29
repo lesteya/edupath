@@ -9,3 +9,4 @@ class Quiz(models.Model):
     title = models.CharField(max_length=180)
     time_limit_minutes = models.PositiveSmallIntegerField(default=20)
     pass_score_percent = models.PositiveSmallIntegerField(default=70)
+    max_attempts = models.PositiveSmallIntegerField(default=3)
