@@ -10,3 +10,6 @@ class CodingLab(models.Model):
     starter_code = models.TextField()
     time_limit_ms = models.PositiveIntegerField(default=2000)
     memory_limit_mb = models.PositiveIntegerField(default=128)
+
+    class Meta:
+        db_table = "labs_coding_lab"
