@@ -20,3 +20,4 @@ class Course(models.Model):
     level = models.CharField(max_length=20, choices=LEVEL_CHOICES, default=LEVEL_BEGINNER)
     instructor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="authored_courses")
     estimated_hours = models.PositiveSmallIntegerField(default=10)
+    is_published = models.BooleanField(default=False, db_index=True)
