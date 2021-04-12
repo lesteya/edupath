@@ -10,3 +10,4 @@ class Cohort(models.Model):
     name = models.CharField(max_length=140)
     starts_at = models.DateField()
     ends_at = models.DateField()
+    max_seats = models.PositiveSmallIntegerField(default=40)
