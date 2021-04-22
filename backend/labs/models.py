@@ -13,3 +13,7 @@ class CodingLab(models.Model):
 
     class Meta:
         db_table = "labs_coding_lab"
+
+
+class LabTestCase(models.Model):
+    lab = models.ForeignKey(CodingLab, on_delete=models.CASCADE, related_name="test_cases")
