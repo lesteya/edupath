@@ -13,3 +13,6 @@ class Quiz(models.Model):
 
     class Meta:
         db_table = "assessments_quiz"
+
+    def __str__(self) -> str:
+        return self.title
