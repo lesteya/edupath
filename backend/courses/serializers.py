@@ -1,0 +1,9 @@
+from rest_framework import serializers
+
+from .models import Course, Enrollment, Lesson, Module
+
+
+class LessonSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Lesson
+        fields = ["id", "slug", "title", "kind", "content_markdown", "video_url", "duration_minutes", "position"]
