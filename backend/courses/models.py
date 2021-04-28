@@ -22,3 +22,4 @@ class Course(models.Model):
     estimated_hours = models.PositiveSmallIntegerField(default=10)
     is_published = models.BooleanField(default=False, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
