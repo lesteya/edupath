@@ -23,3 +23,7 @@ class Course(models.Model):
     is_published = models.BooleanField(default=False, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "courses_course"
+        ordering = ["-created_at"]
