@@ -16,3 +16,7 @@ class Quiz(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+
+class Question(models.Model):
+    TYPE_SINGLE = "single_choice"
