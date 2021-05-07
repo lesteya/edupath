@@ -12,3 +12,4 @@ class Cohort(models.Model):
     ends_at = models.DateField()
     max_seats = models.PositiveSmallIntegerField(default=40)
     is_open = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
