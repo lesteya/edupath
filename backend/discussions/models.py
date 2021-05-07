@@ -9,3 +9,4 @@ class DiscussionThread(models.Model):
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="threads")
     title = models.CharField(max_length=200)
     body = models.TextField()
+    is_resolved = models.BooleanField(default=False)
