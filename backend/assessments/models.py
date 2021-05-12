@@ -21,3 +21,5 @@ class Quiz(models.Model):
 class Question(models.Model):
     TYPE_SINGLE = "single_choice"
     TYPE_MULTI = "multi_choice"
+
+    quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name="questions")
