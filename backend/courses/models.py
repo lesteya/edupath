@@ -35,3 +35,4 @@ class Course(models.Model):
 class Module(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="modules")
     title = models.CharField(max_length=160)
+    position = models.PositiveSmallIntegerField(default=0)
