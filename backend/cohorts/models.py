@@ -13,3 +13,7 @@ class Cohort(models.Model):
     max_seats = models.PositiveSmallIntegerField(default=40)
     is_open = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "cohorts_cohort"
+        ordering = ["-starts_at"]
