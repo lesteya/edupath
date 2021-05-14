@@ -23,3 +23,4 @@ class Question(models.Model):
     TYPE_MULTI = "multi_choice"
 
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name="questions")
+    prompt = models.TextField()
