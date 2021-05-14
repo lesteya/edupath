@@ -10,3 +10,4 @@ class DiscussionThread(models.Model):
     title = models.CharField(max_length=200)
     body = models.TextField()
     is_resolved = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
