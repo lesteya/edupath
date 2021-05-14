@@ -17,3 +17,6 @@ class Cohort(models.Model):
     class Meta:
         db_table = "cohorts_cohort"
         ordering = ["-starts_at"]
+
+    def __str__(self) -> str:
+        return f"{self.code} ({self.course.slug})"
