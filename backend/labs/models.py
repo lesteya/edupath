@@ -19,3 +19,4 @@ class LabTestCase(models.Model):
     lab = models.ForeignKey(CodingLab, on_delete=models.CASCADE, related_name="test_cases")
     name = models.CharField(max_length=100)
     stdin_data = models.TextField(blank=True)
+    expected_stdout = models.TextField()
