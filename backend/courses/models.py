@@ -41,3 +41,6 @@ class Module(models.Model):
         db_table = "courses_module"
         ordering = ["position", "id"]
         unique_together = [("course", "position")]
+
+    def __str__(self) -> str:
+        return f"{self.course.slug} / {self.title}"
