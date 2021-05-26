@@ -20,3 +20,7 @@ class Cohort(models.Model):
 
     def __str__(self) -> str:
         return f"{self.code} ({self.course.slug})"
+
+
+class CohortMember(models.Model):
+    ROLE_STUDENT = "student"
