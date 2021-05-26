@@ -44,3 +44,7 @@ class Module(models.Model):
 
     def __str__(self) -> str:
         return f"{self.course.slug} / {self.title}"
+
+
+class Lesson(models.Model):
+    KIND_VIDEO = "video"
