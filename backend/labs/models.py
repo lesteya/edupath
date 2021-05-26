@@ -20,3 +20,4 @@ class LabTestCase(models.Model):
     name = models.CharField(max_length=100)
     stdin_data = models.TextField(blank=True)
     expected_stdout = models.TextField()
+    is_hidden = models.BooleanField(default=False)
