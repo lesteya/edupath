@@ -48,3 +48,4 @@ class Module(models.Model):
 
 class Lesson(models.Model):
     KIND_VIDEO = "video"
+    KIND_ARTICLE = "article"
