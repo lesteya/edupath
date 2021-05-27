@@ -25,3 +25,4 @@ class Question(models.Model):
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name="questions")
     prompt = models.TextField()
     question_type = models.CharField(max_length=20, default=TYPE_SINGLE)
+    points = models.PositiveSmallIntegerField(default=1)
