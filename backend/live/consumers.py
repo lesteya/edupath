@@ -22,3 +22,13 @@ class CourseQAConsumer(AsyncJsonWebsocketConsumer):
             self.group_name,
             {"type": "presence.update", "members": members},
         )
+
+    async def disconnect(self, close_code):
+        user = self.scope.get("user")
+        if user and user.is_authenticated:
+            members = await database_sync_to_async(leave_room)(self.course_slug, user.username)
+            await self.channel_layer.group_send(
+                self.group_name,
+                {"type": "presence.update", "members": members},
+            )
+        await self.channel_layer.group_discard(self.group_name, self.channel_name)
