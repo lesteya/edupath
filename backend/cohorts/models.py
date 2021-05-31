@@ -24,3 +24,4 @@ class Cohort(models.Model):
 
 class CohortMember(models.Model):
     ROLE_STUDENT = "student"
+    ROLE_MENTOR = "mentor"
