@@ -6,3 +6,4 @@ from .models import Course, Enrollment, Lesson, Module
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
     list_display = ("slug", "title", "level", "instructor", "is_published", "created_at")
+    list_filter = ("level", "is_published")
