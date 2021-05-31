@@ -26,3 +26,4 @@ class Question(models.Model):
     prompt = models.TextField()
     question_type = models.CharField(max_length=20, default=TYPE_SINGLE)
     points = models.PositiveSmallIntegerField(default=1)
+    position = models.PositiveSmallIntegerField(default=0)
