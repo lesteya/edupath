@@ -50,3 +50,9 @@ class Lesson(models.Model):
     KIND_VIDEO = "video"
     KIND_ARTICLE = "article"
     KIND_LAB = "lab"
+
+    KIND_CHOICES = [
+        (KIND_VIDEO, "Video"),
+        (KIND_ARTICLE, "Article"),
+        (KIND_LAB, "Lab"),
+    ]
