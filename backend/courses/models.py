@@ -56,3 +56,5 @@ class Lesson(models.Model):
         (KIND_ARTICLE, "Article"),
         (KIND_LAB, "Lab"),
     ]
+
+    module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name="lessons")
