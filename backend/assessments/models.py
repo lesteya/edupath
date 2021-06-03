@@ -27,3 +27,7 @@ class Question(models.Model):
     question_type = models.CharField(max_length=20, default=TYPE_SINGLE)
     points = models.PositiveSmallIntegerField(default=1)
     position = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        db_table = "assessments_question"
+        ordering = ["position", "id"]
