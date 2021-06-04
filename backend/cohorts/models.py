@@ -25,3 +25,5 @@ class Cohort(models.Model):
 class CohortMember(models.Model):
     ROLE_STUDENT = "student"
     ROLE_MENTOR = "mentor"
+
+    cohort = models.ForeignKey(Cohort, on_delete=models.CASCADE, related_name="members")
