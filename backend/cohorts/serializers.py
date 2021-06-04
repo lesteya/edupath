@@ -5,3 +5,7 @@ from .models import Cohort, ModuleRelease
 
 class ModuleReleaseSerializer(serializers.ModelSerializer):
     module_title = serializers.CharField(source="module.title", read_only=True)
+
+    class Meta:
+        model = ModuleRelease
+        fields = ["id", "module", "module_title", "unlock_date", "due_date"]
