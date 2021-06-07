@@ -7,3 +7,7 @@ class ChoicePublicSerializer(serializers.ModelSerializer):
     class Meta:
         model = Choice
         fields = ["id", "text"]
+
+
+class QuestionPublicSerializer(serializers.ModelSerializer):
+    choices = ChoicePublicSerializer(many=True, read_only=True)
