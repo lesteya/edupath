@@ -59,3 +59,4 @@ class Lesson(models.Model):
 
     module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name="lessons")
     slug = models.SlugField(max_length=120)
+    title = models.CharField(max_length=180)
