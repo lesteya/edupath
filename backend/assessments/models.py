@@ -31,3 +31,7 @@ class Question(models.Model):
     class Meta:
         db_table = "assessments_question"
         ordering = ["position", "id"]
+
+
+class Choice(models.Model):
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="choices")
