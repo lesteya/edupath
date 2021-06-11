@@ -7,3 +7,10 @@ from typing import Deque, Dict
 
 URL_PATTERN = re.compile(r"https?://\S+", re.IGNORECASE)
 WHITESPACE_PATTERN = re.compile(r"\s+")
+
+
+def sanitize_qa_message(raw_text: str, *, max_length: int = 1500) -> str:
+    cleaned = WHITESPACE_PATTERN.sub(" ", (raw_text or "").strip())
+    if not cleaned:
+        raise ValueError("Message cannot be empty.")
+    return cleaned[:max_length]
