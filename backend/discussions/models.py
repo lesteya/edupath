@@ -15,3 +15,7 @@ class DiscussionThread(models.Model):
     class Meta:
         db_table = "discussions_thread"
         ordering = ["-created_at"]
+
+
+class ThreadReply(models.Model):
+    thread = models.ForeignKey(DiscussionThread, on_delete=models.CASCADE, related_name="replies")
