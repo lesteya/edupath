@@ -7,3 +7,4 @@ from typing import List
 @dataclass(frozen=True)
 class CaseResult:
     name: str
+    passed: bool
