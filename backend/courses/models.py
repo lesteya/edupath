@@ -60,3 +60,4 @@ class Lesson(models.Model):
     module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name="lessons")
     slug = models.SlugField(max_length=120)
     title = models.CharField(max_length=180)
+    kind = models.CharField(max_length=16, choices=KIND_CHOICES, default=KIND_ARTICLE)
