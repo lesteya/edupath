@@ -27,3 +27,4 @@ class CohortMember(models.Model):
     ROLE_MENTOR = "mentor"
 
     cohort = models.ForeignKey(Cohort, on_delete=models.CASCADE, related_name="members")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="cohort_memberships")
