@@ -14,3 +14,15 @@ body {
   align-items: center;
   justify-content: space-between;
 }
+
+.nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  margin-left: 16px;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px;
+}
