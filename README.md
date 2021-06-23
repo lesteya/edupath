@@ -23,3 +23,11 @@ React 17 + TypeScript + React Query
  certs, progress)     cache, presence)
 ```
 
+## Key Features
+
+- **Course & Syllabus Engine**: Multi-module courses, video/article/lab lessons, time-spent tracking, and automatic course completion.
+- **Auto-Graded Assessments**: Single-choice and partial-credit multi-choice scoring with per-quiz attempt limits and pass thresholds.
+- **Live Lesson Q&A**: Django Channels `AsyncJsonWebsocketConsumer` broadcasting real-time questions and online participant presence.
+- **Verifiable Certificates**: HMAC-SHA256 signed serial certificates gated on lesson completion and quiz mastery.
+- **Learning Analytics**: Daily study streaks, longest streak tracking, and instructor lesson drop-off funnels.
+
