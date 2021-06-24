@@ -26,3 +26,7 @@ class LabTestCase(models.Model):
     class Meta:
         db_table = "labs_test_case"
         ordering = ["position", "id"]
+
+
+class LabSubmission(models.Model):
+    STATUS_PENDING = "pending"
