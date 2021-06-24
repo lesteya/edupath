@@ -62,3 +62,4 @@ class Lesson(models.Model):
     title = models.CharField(max_length=180)
     kind = models.CharField(max_length=16, choices=KIND_CHOICES, default=KIND_ARTICLE)
     content_markdown = models.TextField(blank=True)
+    video_url = models.URLField(blank=True)
