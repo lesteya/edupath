@@ -9,3 +9,4 @@ from .serializers import CohortSerializer
 
 class CohortViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = CohortSerializer
+    permission_classes = [permissions.IsAuthenticated]
