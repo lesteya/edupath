@@ -28,3 +28,4 @@ class CohortMember(models.Model):
 
     cohort = models.ForeignKey(Cohort, on_delete=models.CASCADE, related_name="members")
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="cohort_memberships")
+    role = models.CharField(max_length=16, default=ROLE_STUDENT)
