@@ -19,3 +19,4 @@ class DiscussionThread(models.Model):
 
 class ThreadReply(models.Model):
     thread = models.ForeignKey(DiscussionThread, on_delete=models.CASCADE, related_name="replies")
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
