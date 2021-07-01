@@ -30,3 +30,4 @@ class LabTestCase(models.Model):
 
 class LabSubmission(models.Model):
     STATUS_PENDING = "pending"
+    STATUS_PASSED = "passed"
