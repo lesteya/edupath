@@ -64,3 +64,4 @@ class Lesson(models.Model):
     content_markdown = models.TextField(blank=True)
     video_url = models.URLField(blank=True)
     duration_minutes = models.PositiveSmallIntegerField(default=15)
+    position = models.PositiveSmallIntegerField(default=0)
