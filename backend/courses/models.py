@@ -65,3 +65,8 @@ class Lesson(models.Model):
     video_url = models.URLField(blank=True)
     duration_minutes = models.PositiveSmallIntegerField(default=15)
     position = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        db_table = "courses_lesson"
+        ordering = ["position", "id"]
+        unique_together = [("module", "slug")]
