@@ -40,3 +40,7 @@ class Choice(models.Model):
 
     class Meta:
         db_table = "assessments_choice"
+
+
+class QuizSubmission(models.Model):
+    quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name="submissions")
