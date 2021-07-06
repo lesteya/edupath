@@ -7,3 +7,4 @@ from typing import Dict, List
 @dataclass(frozen=True)
 class RubricCriterion:
     key: str
+    weight: float
