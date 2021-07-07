@@ -70,3 +70,7 @@ class Lesson(models.Model):
         db_table = "courses_lesson"
         ordering = ["position", "id"]
         unique_together = [("module", "slug")]
+
+
+class Enrollment(models.Model):
+    STATUS_ACTIVE = "active"
