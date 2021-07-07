@@ -74,3 +74,4 @@ class Lesson(models.Model):
 
 class Enrollment(models.Model):
     STATUS_ACTIVE = "active"
+    STATUS_COMPLETED = "completed"
