@@ -7,3 +7,4 @@ from .models import Course, Enrollment, Lesson, Module
 class CourseAdmin(admin.ModelAdmin):
     list_display = ("slug", "title", "level", "instructor", "is_published", "created_at")
     list_filter = ("level", "is_published")
+    search_fields = ("slug", "title")
