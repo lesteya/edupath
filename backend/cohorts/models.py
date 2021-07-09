@@ -30,3 +30,7 @@ class CohortMember(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="cohort_memberships")
     role = models.CharField(max_length=16, default=ROLE_STUDENT)
     joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "cohorts_member"
+        unique_together = [("cohort", "user")]
