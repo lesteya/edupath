@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.0] - 2021-03-22
+
+- Add quiz engine with single/multi-choice partial-credit scoring and attempt limits.
+
 ## [0.1.0] - 2021-01-29
 
 - Initial Django 3.2 ASGI scaffold, course models, and TypeScript React frontend.
