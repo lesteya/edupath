@@ -76,3 +76,9 @@ class Enrollment(models.Model):
     STATUS_ACTIVE = "active"
     STATUS_COMPLETED = "completed"
     STATUS_DROPPED = "dropped"
+
+    STATUS_CHOICES = [
+        (STATUS_ACTIVE, "Active"),
+        (STATUS_COMPLETED, "Completed"),
+        (STATUS_DROPPED, "Dropped"),
+    ]
