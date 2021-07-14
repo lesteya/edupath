@@ -9,3 +9,11 @@ PRESENCE_TTL_SECONDS = 120
 
 def _room_key(course_slug: str) -> str:
     return f"edupath:presence:{course_slug}"
+
+
+def join_room(course_slug: str, username: str) -> List[str]:
+    members = set(cache.get(_room_key(course_slug)) or [])
+    members.add(username)
+    ordered = sorted(members)
+    cache.set(_room_key(course_slug), ordered, timeout=PRESENCE_TTL_SECONDS)
+    return ordered
