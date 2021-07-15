@@ -32,3 +32,4 @@ class LabSubmission(models.Model):
     STATUS_PENDING = "pending"
     STATUS_PASSED = "passed"
     STATUS_FAILED = "failed"
+    STATUS_TIMEOUT = "timeout"
