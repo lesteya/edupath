@@ -34,3 +34,7 @@ class CohortMember(models.Model):
     class Meta:
         db_table = "cohorts_member"
         unique_together = [("cohort", "user")]
+
+
+class ModuleRelease(models.Model):
+    cohort = models.ForeignKey(Cohort, on_delete=models.CASCADE, related_name="module_releases")
