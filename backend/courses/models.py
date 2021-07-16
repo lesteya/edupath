@@ -82,3 +82,5 @@ class Enrollment(models.Model):
         (STATUS_COMPLETED, "Completed"),
         (STATUS_DROPPED, "Dropped"),
     ]
+
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="enrollments")
