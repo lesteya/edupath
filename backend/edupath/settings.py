@@ -95,3 +95,12 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=14),
 }
+
+CERTIFICATE_SIGNING_SECRET = os.environ.get("CERTIFICATE_SIGNING_SECRET", "dev-cert-secret")
+QUIZ_PASS_THRESHOLD = float(os.environ.get("QUIZ_PASS_THRESHOLD", "0.70"))
+
+CORS_ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",")
+    if o.strip()
+]
