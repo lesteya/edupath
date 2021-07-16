@@ -9,3 +9,4 @@ from .serializers import QuizDetailSerializer, QuizSubmissionSerializer
 
 class QuizViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Quiz.objects.prefetch_related("questions__choices")
+    serializer_class = QuizDetailSerializer
