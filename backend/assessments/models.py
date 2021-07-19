@@ -46,3 +46,4 @@ class QuizSubmission(models.Model):
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name="submissions")
     student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="quiz_submissions")
     attempt_number = models.PositiveSmallIntegerField(default=1)
+    earned_points = models.FloatField(default=0.0)
