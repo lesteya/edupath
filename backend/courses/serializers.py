@@ -15,3 +15,7 @@ class ModuleSerializer(serializers.ModelSerializer):
     class Meta:
         model = Module
         fields = ["id", "title", "position", "lessons"]
+
+
+class CourseSerializer(serializers.ModelSerializer):
+    instructor_name = serializers.CharField(source="instructor.username", read_only=True)
