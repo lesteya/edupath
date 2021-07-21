@@ -33,3 +33,5 @@ class LabSubmission(models.Model):
     STATUS_PASSED = "passed"
     STATUS_FAILED = "failed"
     STATUS_TIMEOUT = "timeout"
+
+    lab = models.ForeignKey(CodingLab, on_delete=models.CASCADE, related_name="submissions")
