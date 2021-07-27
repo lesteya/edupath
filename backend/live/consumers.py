@@ -32,3 +32,15 @@ class CourseQAConsumer(AsyncJsonWebsocketConsumer):
                 {"type": "presence.update", "members": members},
             )
         await self.channel_layer.group_discard(self.group_name, self.channel_name)
+
+    async def receive_json(self, content, **kwargs):
+        action = content.get("action")
+        if action == "post_message":
+            body = (content.get("body") or "").strip()
+            if not body:
+                return
+            saved = await self._persist_message(self.scope["user"], body)
+            await self.channel_layer.group_send(
+                self.group_name,
+                {"type": "qa.message", "message": saved},
+            )
