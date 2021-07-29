@@ -11,3 +11,4 @@ from .services import CourseService
 class CourseViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = CourseSerializer
     permission_classes = [permissions.AllowAny]
+    lookup_field = "slug"
