@@ -8,3 +8,6 @@ from .analytics import get_course_funnel, get_student_summary
 
 class StudentSummaryView(APIView):
     permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        return Response(get_student_summary(request.user))
