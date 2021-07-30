@@ -48,3 +48,4 @@ class QuizSubmission(models.Model):
     attempt_number = models.PositiveSmallIntegerField(default=1)
     earned_points = models.FloatField(default=0.0)
     max_points = models.FloatField(default=0.0)
+    score_percent = models.FloatField(default=0.0)
