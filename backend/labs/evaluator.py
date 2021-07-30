@@ -8,3 +8,4 @@ from typing import List
 class CaseResult:
     name: str
     passed: bool
+    runtime_ms: int
