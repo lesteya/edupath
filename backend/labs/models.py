@@ -35,3 +35,4 @@ class LabSubmission(models.Model):
     STATUS_TIMEOUT = "timeout"
 
     lab = models.ForeignKey(CodingLab, on_delete=models.CASCADE, related_name="submissions")
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
