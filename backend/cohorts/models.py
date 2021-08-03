@@ -39,3 +39,4 @@ class CohortMember(models.Model):
 class ModuleRelease(models.Model):
     cohort = models.ForeignKey(Cohort, on_delete=models.CASCADE, related_name="module_releases")
     module = models.ForeignKey(Module, on_delete=models.CASCADE)
+    unlock_date = models.DateField()
