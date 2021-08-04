@@ -28,3 +28,11 @@ export interface Course {
   lesson_count: number;
   modules: CourseModule[];
 }
+
+export interface QuizQuestion {
+  id: number;
+  prompt: string;
+  question_type: "single_choice" | "multi_choice";
+  points: number;
+  choices: Array<{ id: number; text: string }>;
+}
