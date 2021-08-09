@@ -88,3 +88,8 @@ class Enrollment(models.Model):
     status = models.CharField(max_length=16, choices=STATUS_CHOICES, default=STATUS_ACTIVE)
     enrolled_at = models.DateTimeField(auto_now_add=True)
     completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "courses_enrollment"
+        unique_together = [("student", "course")]
+        indexes = [models.Index(fields=["course", "status"])]
