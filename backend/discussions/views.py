@@ -10,3 +10,4 @@ from .services import accept_reply
 class DiscussionThreadViewSet(viewsets.ModelViewSet):
     serializer_class = DiscussionThreadSerializer
     permission_classes = [permissions.IsAuthenticated]
+    filterset_fields = ["lesson", "is_resolved"]
