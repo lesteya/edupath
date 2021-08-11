@@ -8,3 +8,4 @@ from typing import List
 class LearnerXP:
     username: str
     lessons_completed: int
+    quizzes_passed: int
