@@ -93,3 +93,7 @@ class Enrollment(models.Model):
         db_table = "courses_enrollment"
         unique_together = [("student", "course")]
         indexes = [models.Index(fields=["course", "status"])]
+
+
+class LessonCompletion(models.Model):
+    enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE, related_name="completions")
