@@ -50,3 +50,4 @@ class QuizSubmission(models.Model):
     max_points = models.FloatField(default=0.0)
     score_percent = models.FloatField(default=0.0)
     passed = models.BooleanField(default=False)
+    submitted_at = models.DateTimeField(auto_now_add=True)
