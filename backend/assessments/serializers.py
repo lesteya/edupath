@@ -11,3 +11,7 @@ class ChoicePublicSerializer(serializers.ModelSerializer):
 
 class QuestionPublicSerializer(serializers.ModelSerializer):
     choices = ChoicePublicSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Question
+        fields = ["id", "prompt", "question_type", "points", "position", "choices"]
