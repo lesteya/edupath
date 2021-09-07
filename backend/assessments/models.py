@@ -51,3 +51,8 @@ class QuizSubmission(models.Model):
     score_percent = models.FloatField(default=0.0)
     passed = models.BooleanField(default=False)
     submitted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "assessments_submission"
+        ordering = ["-submitted_at"]
+        indexes = [models.Index(fields=["quiz", "student"])]
