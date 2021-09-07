@@ -41,3 +41,8 @@ class ModuleRelease(models.Model):
     module = models.ForeignKey(Module, on_delete=models.CASCADE)
     unlock_date = models.DateField()
     due_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        db_table = "cohorts_module_release"
+        unique_together = [("cohort", "module")]
+        ordering = ["unlock_date"]
