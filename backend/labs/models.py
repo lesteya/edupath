@@ -37,3 +37,4 @@ class LabSubmission(models.Model):
     lab = models.ForeignKey(CodingLab, on_delete=models.CASCADE, related_name="submissions")
     student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     source_code = models.TextField()
+    status = models.CharField(max_length=16, default=STATUS_PENDING)
