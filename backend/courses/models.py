@@ -99,3 +99,4 @@ class LessonCompletion(models.Model):
     enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE, related_name="completions")
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="completions")
     time_spent_seconds = models.PositiveIntegerField(default=0)
+    completed_at = models.DateTimeField(auto_now_add=True)
