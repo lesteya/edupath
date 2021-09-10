@@ -14,3 +14,7 @@ def sanitize_qa_message(raw_text: str, *, max_length: int = 1500) -> str:
     if not cleaned:
         raise ValueError("Message cannot be empty.")
     return cleaned[:max_length]
+
+
+def count_links(text: str) -> int:
+    return len(URL_PATTERN.findall(text or ""))
