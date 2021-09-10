@@ -23,3 +23,7 @@ class ThreadReply(models.Model):
     body = models.TextField()
     is_accepted_answer = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "discussions_reply"
+        ordering = ["created_at"]
