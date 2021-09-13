@@ -100,3 +100,7 @@ class LessonCompletion(models.Model):
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="completions")
     time_spent_seconds = models.PositiveIntegerField(default=0)
     completed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "courses_lesson_completion"
+        unique_together = [("enrollment", "lesson")]
