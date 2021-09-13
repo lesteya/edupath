@@ -19,3 +19,4 @@ class ModuleSerializer(serializers.ModelSerializer):
 
 class CourseSerializer(serializers.ModelSerializer):
     instructor_name = serializers.CharField(source="instructor.username", read_only=True)
+    modules = ModuleSerializer(many=True, read_only=True)
