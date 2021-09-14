@@ -9,3 +9,7 @@ class ModuleReleaseSerializer(serializers.ModelSerializer):
     class Meta:
         model = ModuleRelease
         fields = ["id", "module", "module_title", "unlock_date", "due_date"]
+
+
+class CohortSerializer(serializers.ModelSerializer):
+    module_releases = ModuleReleaseSerializer(many=True, read_only=True)
