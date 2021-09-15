@@ -38,3 +38,4 @@ class LabSubmission(models.Model):
     student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     source_code = models.TextField()
     status = models.CharField(max_length=16, default=STATUS_PENDING)
+    passed_cases = models.PositiveSmallIntegerField(default=0)
