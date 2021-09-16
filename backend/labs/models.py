@@ -39,3 +39,4 @@ class LabSubmission(models.Model):
     source_code = models.TextField()
     status = models.CharField(max_length=16, default=STATUS_PENDING)
     passed_cases = models.PositiveSmallIntegerField(default=0)
+    total_cases = models.PositiveSmallIntegerField(default=0)
