@@ -11,3 +11,7 @@ class VisibleTestCaseSerializer(serializers.ModelSerializer):
 
 class CodingLabSerializer(serializers.ModelSerializer):
     visible_cases = serializers.SerializerMethodField()
+
+    class Meta:
+        model = CodingLab
+        fields = ["id", "lesson", "language", "starter_code", "time_limit_ms", "memory_limit_mb", "visible_cases"]
