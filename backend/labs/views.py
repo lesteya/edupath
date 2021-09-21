@@ -9,3 +9,4 @@ from .serializers import CodingLabSerializer, LabSubmissionSerializer
 class CodingLabViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = CodingLab.objects.prefetch_related("test_cases")
     serializer_class = CodingLabSerializer
+    permission_classes = [permissions.IsAuthenticated]
