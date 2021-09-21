@@ -9,3 +9,4 @@ class CaseResult:
     name: str
     passed: bool
     runtime_ms: int
+    diff_summary: str = ""
