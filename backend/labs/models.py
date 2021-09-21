@@ -40,3 +40,4 @@ class LabSubmission(models.Model):
     status = models.CharField(max_length=16, default=STATUS_PENDING)
     passed_cases = models.PositiveSmallIntegerField(default=0)
     total_cases = models.PositiveSmallIntegerField(default=0)
+    runtime_ms = models.PositiveIntegerField(default=0)
