@@ -31,3 +31,9 @@ React 17 + TypeScript + React Query
 - **Verifiable Certificates**: HMAC-SHA256 signed serial certificates gated on lesson completion and quiz mastery.
 - **Learning Analytics**: Daily study streaks, longest streak tracking, and instructor lesson drop-off funnels.
 
+## Tech Stack
+
+- **Backend**: Python 3.9, Django 3.2, DRF, Django Channels 3, Daphne, PostgreSQL 13, Redis 6
+- **Frontend**: React 17, TypeScript 4.5, React Query 3, Axios, Nginx
+- **Testing & CI**: pytest-django, pytest-asyncio, Jest, tsc, flake8, GitHub Actions
+
