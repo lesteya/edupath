@@ -8,3 +8,4 @@ from typing import Dict, List
 class RubricCriterion:
     key: str
     weight: float
+    max_score: float
