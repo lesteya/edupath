@@ -36,3 +36,12 @@ export interface QuizQuestion {
   points: number;
   choices: Array<{ id: number; text: string }>;
 }
+
+export interface Quiz {
+  id: number;
+  title: string;
+  time_limit_minutes: number;
+  pass_score_percent: number;
+  max_attempts: number;
+  questions: QuizQuestion[];
+}
