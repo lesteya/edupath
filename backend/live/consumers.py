@@ -44,3 +44,6 @@ class CourseQAConsumer(AsyncJsonWebsocketConsumer):
                 self.group_name,
                 {"type": "qa.message", "message": saved},
             )
+
+    async def qa_message(self, event):
+        await self.send_json({"event": "message", "data": event["message"]})
