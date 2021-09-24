@@ -30,3 +30,7 @@ class CertificateIssueView(APIView):
             },
             status=status.HTTP_201_CREATED,
         )
+
+
+class CertificateVerifyView(APIView):
+    permission_classes = [permissions.AllowAny]
