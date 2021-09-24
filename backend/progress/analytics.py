@@ -29,3 +29,24 @@ def calculate_study_streak(activity_dates: Iterable[date], *, today: date) -> di
         cursor -= timedelta(days=1)
 
     return {"current_streak": current, "longest_streak": longest, "active_days": len(unique_days)}
+
+
+def get_course_funnel(course: Course) -> List[dict]:
+    enrolled_total = Enrollment.objects.filter(course=course).count()
+    lessons = (
+        Lesson.objects.filter(module__course=course)
+        .annotate(completions_count=Count("completions"))
+        .order_by("module__position", "position")
+    )
+    rows = []
+    for lesson in lessons:
+        rate = round((lesson.completions_count / enrolled_total) * 100.0, 1) if enrolled_total else 0.0
+        rows.append(
+            {
+                "lesson_id": lesson.id,
+                "title": lesson.title,
+                "completions": lesson.completions_count,
+                "completion_rate_pct": rate,
+            }
+        )
+    return rows
