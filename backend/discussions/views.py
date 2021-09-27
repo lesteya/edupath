@@ -11,3 +11,8 @@ class DiscussionThreadViewSet(viewsets.ModelViewSet):
     serializer_class = DiscussionThreadSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ["lesson", "is_resolved"]
+
+    def get_queryset(self):
+        return DiscussionThread.objects.select_related("author", "lesson__module__course").prefetch_related(
+            "replies__author"
+        )
