@@ -15,3 +15,7 @@ class QuestionPublicSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
         fields = ["id", "prompt", "question_type", "points", "position", "choices"]
+
+
+class QuizDetailSerializer(serializers.ModelSerializer):
+    questions = QuestionPublicSerializer(many=True, read_only=True)
