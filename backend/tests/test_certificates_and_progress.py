@@ -22,3 +22,7 @@ def test_study_streak_tracks_current_and_longest():
     assert res["longest_streak"] == 4
     assert res["current_streak"] == 2
     assert res["active_days"] == 6
+
+
+def test_study_streak_handles_empty_activity():
+    assert calculate_study_streak([], today=date(2021, 9, 20))["current_streak"] == 0
