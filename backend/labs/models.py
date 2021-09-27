@@ -42,3 +42,7 @@ class LabSubmission(models.Model):
     total_cases = models.PositiveSmallIntegerField(default=0)
     runtime_ms = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "labs_submission"
+        ordering = ["-created_at"]
