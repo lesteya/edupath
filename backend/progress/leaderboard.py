@@ -9,3 +9,4 @@ class LearnerXP:
     username: str
     lessons_completed: int
     quizzes_passed: int
+    streak_days: int
