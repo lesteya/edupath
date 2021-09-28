@@ -26,3 +26,14 @@ def test_weekly_schedule_and_timeliness():
     assert evaluate_submission_timeliness(due_date=date(2021, 9, 7), submitted_date=date(2021, 9, 9)) == "grace_period"
     assert evaluate_submission_timeliness(due_date=date(2021, 9, 7), submitted_date=date(2021, 9, 12)) == "late"
     assert remaining_seats(max_seats=40, enrolled_count=42) == 0
+
+
+def test_lab_output_normalization_and_aggregation():
+    assert normalize_output("42  \r\n\n") == "42"
+    r1 = compare_case_output(name="basic", expected="10\n20", actual="10 \n20\n", runtime_ms=40, time_limit_ms=1000)
+    r2 = compare_case_output(name="perf", expected="ok", actual="ok", runtime_ms=1500, time_limit_ms=1000)
+    assert r1.passed is True
+    assert r2.passed is False
+    agg = aggregate_lab_results([r1, r2])
+    assert agg["status"] == "timeout"
+    assert agg["passed_cases"] == 1
