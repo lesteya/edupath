@@ -42,3 +42,16 @@ body {
   color: inherit;
   text-decoration: none;
 }
+
+.player-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+}
+
+.syllabus {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+}
