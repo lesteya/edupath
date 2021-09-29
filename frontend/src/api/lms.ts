@@ -24,3 +24,14 @@ export const coursesApi = {
   completeLesson: (slug: string, lessonId: number, timeSpentSeconds: number) =>
     api.post(`/courses/${slug}/lessons/${lessonId}/complete/`, { time_spent_seconds: timeSpentSeconds }),
 };
+
+export const quizApi = {
+  detail: (quizId: number) => api.get<Quiz>(`/assessments/quizzes/${quizId}/`),
+  submit: (quizId: number, answers: Record<number, number[]>) =>
+    api.post<QuizResult>(`/assessments/quizzes/${quizId}/submit/`, { answers }),
+};
+
+export const liveApi = {
+  history: (courseSlug: string) =>
+    api.get<{ online_members: string[]; messages: QAMessageItem[] }>(`/live/rooms/${courseSlug}/history/`),
+};
