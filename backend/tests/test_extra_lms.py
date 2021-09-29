@@ -18,3 +18,15 @@ def test_skill_track_recommendations_and_completion():
         prerequisites_map={"async-apis": ["python-basics", "postgresql-tuning"]},
         completed_slugs=done,
     ) == ["postgresql-tuning"]
+
+
+def test_rubric_evaluation_and_letter_grades():
+    criteria = [
+        RubricCriterion("correctness", weight=0.6, max_score=10),
+        RubricCriterion("tests", weight=0.4, max_score=10),
+    ]
+    res = evaluate_rubric(criteria, {"correctness": 9, "tests": 8})
+    assert res["weighted_percent"] == 86.0
+    assert res["passed"] is True
+    assert normalize_letter_grade(res["weighted_percent"]) == "B"
+    assert normalize_letter_grade(55.0) == "F"
