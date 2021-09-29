@@ -21,3 +21,19 @@ class CourseSerializer(serializers.ModelSerializer):
     instructor_name = serializers.CharField(source="instructor.username", read_only=True)
     modules = ModuleSerializer(many=True, read_only=True)
     lesson_count = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Course
+        fields = [
+            "id",
+            "slug",
+            "title",
+            "subtitle",
+            "description",
+            "level",
+            "instructor_name",
+            "estimated_hours",
+            "lesson_count",
+            "modules",
+            "created_at",
+        ]
