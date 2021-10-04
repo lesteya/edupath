@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.0] - 2021-06-18
+
+- First release with courses, syllabus player, auto-graded quizzes, and React Query UI.
+
 ## [0.2.0] - 2021-03-22
 
 - Add quiz engine with single/multi-choice partial-credit scoring and attempt limits.
