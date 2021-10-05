@@ -17,3 +17,11 @@ def join_room(course_slug: str, username: str) -> List[str]:
     ordered = sorted(members)
     cache.set(_room_key(course_slug), ordered, timeout=PRESENCE_TTL_SECONDS)
     return ordered
+
+
+def leave_room(course_slug: str, username: str) -> List[str]:
+    members = set(cache.get(_room_key(course_slug)) or [])
+    members.discard(username)
+    ordered = sorted(members)
+    cache.set(_room_key(course_slug), ordered, timeout=PRESENCE_TTL_SECONDS)
+    return ordered
