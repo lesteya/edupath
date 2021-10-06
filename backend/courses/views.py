@@ -13,3 +13,4 @@ class CourseViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [permissions.AllowAny]
     lookup_field = "slug"
     search_fields = ["title", "subtitle", "description"]
+    filterset_fields = ["level"]
