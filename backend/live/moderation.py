@@ -18,3 +18,10 @@ def sanitize_qa_message(raw_text: str, *, max_length: int = 1500) -> str:
 
 def count_links(text: str) -> int:
     return len(URL_PATTERN.findall(text or ""))
+
+
+class SlidingWindowRateLimiter:
+    def __init__(self, *, max_messages: int = 6, window_seconds: float = 30.0):
+        self.max_messages = max_messages
+        self.window_seconds = window_seconds
+        self._buckets: Dict[str, Deque[float]] = {}
