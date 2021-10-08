@@ -18,3 +18,4 @@ class ModuleAdmin(admin.ModelAdmin):
 @admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin):
     list_display = ("module", "slug", "title", "kind", "duration_minutes", "position")
+    list_filter = ("kind",)
