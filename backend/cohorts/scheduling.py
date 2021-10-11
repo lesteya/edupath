@@ -15,3 +15,11 @@ def generate_weekly_schedule(*, module_ids: List[int], start_date: date, days_pe
 
 def is_module_unlocked(*, unlock_date: date, today: date) -> bool:
     return today >= unlock_date
+
+
+def evaluate_submission_timeliness(*, due_date: date, submitted_date: date, grace_days: int = 2) -> str:
+    if submitted_date <= due_date:
+        return "on_time"
+    if submitted_date <= due_date + timedelta(days=grace_days):
+        return "grace_period"
+    return "late"
