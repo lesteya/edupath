@@ -11,3 +11,7 @@ class StudentSummaryView(APIView):
 
     def get(self, request):
         return Response(get_student_summary(request.user))
+
+
+class CourseFunnelView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
