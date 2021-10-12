@@ -13,3 +13,4 @@ class ModuleReleaseSerializer(serializers.ModelSerializer):
 
 class CohortSerializer(serializers.ModelSerializer):
     module_releases = ModuleReleaseSerializer(many=True, read_only=True)
+    member_count = serializers.IntegerField(read_only=True, default=0)
