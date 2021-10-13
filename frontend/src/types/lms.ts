@@ -45,3 +45,12 @@ export interface Quiz {
   max_attempts: number;
   questions: QuizQuestion[];
 }
+
+export interface QuizResult {
+  id: number;
+  attempt_number: number;
+  earned_points: number;
+  max_points: number;
+  score_percent: number;
+  passed: boolean;
+}
