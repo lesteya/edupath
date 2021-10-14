@@ -47,3 +47,6 @@ class CourseQAConsumer(AsyncJsonWebsocketConsumer):
 
     async def qa_message(self, event):
         await self.send_json({"event": "message", "data": event["message"]})
+
+    async def presence_update(self, event):
+        await self.send_json({"event": "presence", "members": event["members"]})
