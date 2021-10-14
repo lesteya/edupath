@@ -71,7 +71,7 @@ CHANNEL_LAYERS = {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
         "CONFIG": {
             "hosts": [os.environ.get("CHANNELS_REDIS_URL", "redis://redis:6379/1")],
-            "capacity": 500,
+            "capacity": 1000,
             "expiry": 60,
         },
     }
