@@ -37,3 +37,7 @@ class CourseSerializer(serializers.ModelSerializer):
             "modules",
             "created_at",
         ]
+
+
+class EnrollmentSerializer(serializers.ModelSerializer):
+    course_slug = serializers.CharField(source="course.slug", read_only=True)
