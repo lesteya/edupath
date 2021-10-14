@@ -16,3 +16,6 @@ class DiscussionThreadViewSet(viewsets.ModelViewSet):
         return DiscussionThread.objects.select_related("author", "lesson__module__course").prefetch_related(
             "replies__author"
         )
+
+    def perform_create(self, serializer):
+        serializer.save(author=self.request.user)
