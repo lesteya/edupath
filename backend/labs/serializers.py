@@ -15,3 +15,7 @@ class CodingLabSerializer(serializers.ModelSerializer):
     class Meta:
         model = CodingLab
         fields = ["id", "lesson", "language", "starter_code", "time_limit_ms", "memory_limit_mb", "visible_cases"]
+
+    def get_visible_cases(self, obj):
+        qs = obj.test_cases.filter(is_hidden=False)
+        return VisibleTestCaseSerializer(qs, many=True).data
