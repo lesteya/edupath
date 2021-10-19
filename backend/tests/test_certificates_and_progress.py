@@ -26,3 +26,20 @@ def test_study_streak_tracks_current_and_longest():
 
 def test_study_streak_handles_empty_activity():
     assert calculate_study_streak([], today=date(2021, 9, 20))["current_streak"] == 0
+
+
+@pytest.mark.django_db
+def test_certificate_issuance_requires_completed_lessons(student, sample_course):
+    enrollment = CourseService.enroll_student(student=student, course=sample_course)
+    assert check_certificate_eligibility(enrollment)["eligible"] is False
+
+    for lesson in sample_course.modules.first().lessons.all():
+        CourseService.mark_lesson_complete(enrollment=enrollment, lesson=lesson)
+
+    cert = issue_certificate(enrollment)
+    expected = compute_certificate_hash(
+        serial_number=cert.serial_number,
+        student_id=student.id,
+        course_slug=sample_course.slug,
+    )
+    assert cert.verification_hash == expected
