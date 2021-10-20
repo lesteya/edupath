@@ -19,3 +19,8 @@ class ModuleAdmin(admin.ModelAdmin):
 class LessonAdmin(admin.ModelAdmin):
     list_display = ("module", "slug", "title", "kind", "duration_minutes", "position")
     list_filter = ("kind",)
+
+
+@admin.register(Enrollment)
+class EnrollmentAdmin(admin.ModelAdmin):
+    list_display = ("student", "course", "status", "enrolled_at", "completed_at")
