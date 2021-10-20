@@ -14,3 +14,11 @@ class CourseViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = "slug"
     search_fields = ["title", "subtitle", "description"]
     filterset_fields = ["level"]
+
+    def get_queryset(self):
+        return (
+            Course.objects.filter(is_published=True)
+            .select_related("instructor")
+            .prefetch_related(Prefetch("modules", queryset=Module.objects.prefetch_related("lessons")))
+            .annotate(lesson_count=Count("modules__lessons", distinct=True))
+        )
