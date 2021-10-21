@@ -34,3 +34,23 @@ class CertificateIssueView(APIView):
 
 class CertificateVerifyView(APIView):
     permission_classes = [permissions.AllowAny]
+
+    def get(self, request, serial_number: str):
+        cert = Certificate.objects.select_related("student", "course").filter(serial_number=serial_number).first()
+        if not cert:
+            return Response({"valid": False}, status=status.HTTP_404_NOT_FOUND)
+        expected = compute_certificate_hash(
+            serial_number=cert.serial_number,
+            student_id=cert.student_id,
+            course_slug=cert.course.slug,
+        )
+        valid = hmac_equals(expected, cert.verification_hash)
+        return Response(
+            {
+                "valid": valid,
+                "serial_number": cert.serial_number,
+                "student_username": cert.student.username,
+                "course_title": cert.course.title,
+                "issued_at": cert.issued_at.isoformat(),
+            }
+        )
