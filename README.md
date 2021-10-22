@@ -37,3 +37,15 @@ React 17 + TypeScript + React Query
 - **Frontend**: React 17, TypeScript 4.5, React Query 3, Axios, Nginx
 - **Testing & CI**: pytest-django, pytest-asyncio, Jest, tsc, flake8, GitHub Actions
 
+## Local Setup
+
+```bash
+cp .env.example .env
+make up
+make migrate
+```
+
+- Web App: `http://localhost:3000`
+- REST API: `http://localhost:8000/api/v1/`
+- WebSocket Q&A: `ws://localhost:8000/ws/courses/<slug>/qa/`
+
