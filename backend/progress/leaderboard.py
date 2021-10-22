@@ -10,3 +10,7 @@ class LearnerXP:
     lessons_completed: int
     quizzes_passed: int
     streak_days: int
+
+    @property
+    def total_xp(self) -> int:
+        return self.lessons_completed * 25 + self.quizzes_passed * 60 + self.streak_days * 10
