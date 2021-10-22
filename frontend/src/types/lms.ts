@@ -54,3 +54,11 @@ export interface QuizResult {
   score_percent: number;
   passed: boolean;
 }
+
+export interface QAMessageItem {
+  id: number;
+  author: string;
+  body: string;
+  is_pinned: boolean;
+  created_at: string;
+}
