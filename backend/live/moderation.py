@@ -25,3 +25,14 @@ class SlidingWindowRateLimiter:
         self.max_messages = max_messages
         self.window_seconds = window_seconds
         self._buckets: Dict[str, Deque[float]] = {}
+
+    def allow(self, key: str, *, now: float = None) -> bool:
+        ts = now if now is not None else time.monotonic()
+        q = self._buckets.setdefault(key, deque())
+        cutoff = ts - self.window_seconds
+        while q and q[0] <= cutoff:
+            q.popleft()
+        if len(q) >= self.max_messages:
+            return False
+        q.append(ts)
+        return True
