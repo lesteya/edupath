@@ -30,3 +30,15 @@ def test_rubric_evaluation_and_letter_grades():
     assert res["passed"] is True
     assert normalize_letter_grade(res["weighted_percent"]) == "B"
     assert normalize_letter_grade(55.0) == "F"
+
+
+def test_leaderboard_ranks_by_total_xp():
+    board = build_leaderboard(
+        [
+            LearnerXP("kate", lessons_completed=4, quizzes_passed=1, streak_days=5),
+            LearnerXP("ivan", lessons_completed=8, quizzes_passed=2, streak_days=10),
+        ]
+    )
+    assert board[0]["username"] == "ivan"
+    assert board[0]["rank"] == 1
+    assert board[1]["rank"] == 2
