@@ -19,3 +19,12 @@ class DiscussionThreadViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
+
+    @action(detail=True, methods=["post"])
+    def reply(self, request, pk=None):
+        thread = self.get_object()
+        body = (request.data.get("body") or "").strip()
+        if not body:
+            return Response({"detail": "Reply body is required."}, status=status.HTTP_400_BAD_REQUEST)
+        rep = ThreadReply.objects.create(thread=thread, author=request.user, body=body)
+        return Response(ThreadReplySerializer(rep).data, status=status.HTTP_201_CREATED)
