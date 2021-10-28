@@ -16,7 +16,7 @@ def score_question(*, question_type: str, points: float, correct_ids: Set[int], 
     # Multi-choice partial credit with wrong-selection penalty clamped at 0
     hits = len(selected_ids & correct_ids)
     wrong = len(selected_ids - correct_ids)
-    net = hits - wrong
+    net = max(0, hits - wrong)
     return round(float(points) * (net / len(correct_ids)), 2)
 
 
