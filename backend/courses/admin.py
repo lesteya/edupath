@@ -24,3 +24,4 @@ class LessonAdmin(admin.ModelAdmin):
 @admin.register(Enrollment)
 class EnrollmentAdmin(admin.ModelAdmin):
     list_display = ("student", "course", "status", "enrolled_at", "completed_at")
+    list_filter = ("status",)
