@@ -35,3 +35,26 @@ def check_certificate_eligibility(enrollment: Enrollment) -> dict:
             return {"eligible": False, "reason": f"{len(missing)} required quiz(zes) not yet passed."}
 
     return {"eligible": True, "reason": ""}
+
+
+def issue_certificate(enrollment: Enrollment) -> Certificate:
+    existing = Certificate.objects.filter(student=enrollment.student, course=enrollment.course).first()
+    if existing:
+        return existing
+
+    status_info = check_certificate_eligibility(enrollment)
+    if not status_info["eligible"]:
+        raise ValueError(status_info["reason"])
+
+    serial = f"EP-{enrollment.course.slug[:8].upper()}-{enrollment.student_id:06d}"
+    digest = compute_certificate_hash(
+        serial_number=serial,
+        student_id=enrollment.student_id,
+        course_slug=enrollment.course.slug,
+    )
+    return Certificate.objects.create(
+        serial_number=serial,
+        student=enrollment.student,
+        course=enrollment.course,
+        verification_hash=digest,
+    )
