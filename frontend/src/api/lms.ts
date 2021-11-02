@@ -35,3 +35,8 @@ export const liveApi = {
   history: (courseSlug: string) =>
     api.get<{ online_members: string[]; messages: QAMessageItem[] }>(`/live/rooms/${courseSlug}/history/`),
 };
+
+export const progressApi = {
+  summary: () => api.get<StudentSummary>("/progress/me/"),
+  issueCertificate: (courseSlug: string) => api.post(`/certificates/issue/${courseSlug}/`),
+};
