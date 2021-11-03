@@ -50,3 +50,15 @@ class CourseQAConsumer(AsyncJsonWebsocketConsumer):
 
     async def presence_update(self, event):
         await self.send_json({"event": "presence", "members": event["members"]})
+
+    @database_sync_to_async
+    def _persist_message(self, user, body: str) -> dict:
+        course = Course.objects.get(slug=self.course_slug)
+        msg = QAMessage.objects.create(course=course, author=user, body=body)
+        return {
+            "id": msg.id,
+            "author": user.username,
+            "body": msg.body,
+            "is_pinned": msg.is_pinned,
+            "created_at": msg.created_at.isoformat(),
+        }
