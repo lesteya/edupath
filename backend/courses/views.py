@@ -22,3 +22,12 @@ class CourseViewSet(viewsets.ReadOnlyModelViewSet):
             .prefetch_related(Prefetch("modules", queryset=Module.objects.prefetch_related("lessons")))
             .annotate(lesson_count=Count("modules__lessons", distinct=True))
         )
+
+    @action(detail=True, methods=["post"], permission_classes=[permissions.IsAuthenticated])
+    def enroll(self, request, slug=None):
+        course = self.get_object()
+        try:
+            enrollment = CourseService.enroll_student(student=request.user, course=course)
+        except ValueError as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(EnrollmentSerializer(enrollment).data, status=status.HTTP_201_CREATED)
