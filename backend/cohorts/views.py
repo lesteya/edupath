@@ -18,3 +18,16 @@ class CohortViewSet(viewsets.ReadOnlyModelViewSet):
             .prefetch_related("module_releases__module")
             .annotate(member_count=Count("members"))
         )
+
+    @action(detail=True, methods=["post"])
+    def join(self, request, code=None):
+        cohort = self.get_object()
+        if not cohort.is_open:
+            return Response({"detail": "Cohort enrollment is closed."}, status=status.HTTP_400_BAD_REQUEST)
+        if cohort.members.count() >= cohort.max_seats:
+            return Response({"detail": "Cohort is full."}, status=status.HTTP_409_CONFLICT)
+        member, created = CohortMember.objects.get_or_create(cohort=cohort, user=request.user)
+        return Response(
+            {"cohort": cohort.code, "joined": True, "created": created},
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        )
