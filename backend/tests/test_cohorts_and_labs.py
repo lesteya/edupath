@@ -37,3 +37,17 @@ def test_lab_output_normalization_and_aggregation():
     agg = aggregate_lab_results([r1, r2])
     assert agg["status"] == "timeout"
     assert agg["passed_cases"] == 1
+
+
+@pytest.mark.django_db
+def test_discussion_accept_reply_and_mentions(sample_course, instructor, student):
+    lesson = sample_course.modules.first().lessons.first()
+    thread = DiscussionThread.objects.create(lesson=lesson, author=student, title="Help with select_for_update", body="How?")
+    reply = ThreadReply.objects.create(thread=thread, author=instructor, body="Hi @learner, wrap it in transaction.atomic.")
+    assert extract_mentions(reply.body) == {"learner"}
+
+    accept_reply(thread=thread, reply=reply, actor=student)
+    thread.refresh_from_db()
+    reply.refresh_from_db()
+    assert thread.is_resolved is True
+    assert reply.is_accepted_answer is True
