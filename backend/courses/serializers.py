@@ -42,3 +42,7 @@ class CourseSerializer(serializers.ModelSerializer):
 class EnrollmentSerializer(serializers.ModelSerializer):
     course_slug = serializers.CharField(source="course.slug", read_only=True)
     course_title = serializers.CharField(source="course.title", read_only=True)
+
+    class Meta:
+        model = Enrollment
+        fields = ["id", "course", "course_slug", "course_title", "status", "enrolled_at", "completed_at"]
