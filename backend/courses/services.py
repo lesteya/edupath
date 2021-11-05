@@ -25,7 +25,7 @@ class CourseService:
         completion, created = LessonCompletion.objects.get_or_create(
             enrollment=enrollment,
             lesson=lesson,
-            defaults={"time_spent_seconds": time_spent_seconds},
+            defaults={"time_spent_seconds": max(0, time_spent_seconds)},
         )
         if not created and time_spent_seconds > 0:
             completion.time_spent_seconds += time_spent_seconds
