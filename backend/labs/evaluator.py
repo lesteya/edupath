@@ -37,3 +37,22 @@ def compare_case_output(*, name: str, expected: str, actual: str, runtime_ms: in
         runtime_ms=runtime_ms,
         diff_summary=f"Expected {exp_n!r}, got {act_n!r}",
     )
+
+
+def aggregate_lab_results(results: List[CaseResult]) -> dict:
+    total = len(results)
+    passed = sum(1 for r in results if r.passed)
+    max_ms = max((r.runtime_ms for r in results), default=0)
+    any_timeout = any("Time limit exceeded" in r.diff_summary for r in results)
+    if total > 0 and passed == total:
+        status = "passed"
+    elif any_timeout:
+        status = "timeout"
+    else:
+        status = "failed"
+    return {
+        "status": status,
+        "passed_cases": passed,
+        "total_cases": total,
+        "max_runtime_ms": max_ms,
+    }
