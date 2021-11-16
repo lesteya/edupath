@@ -43,3 +43,13 @@ def test_certificate_issuance_requires_completed_lessons(student, sample_course)
         course_slug=sample_course.slug,
     )
     assert cert.verification_hash == expected
+
+
+@pytest.mark.django_db
+def test_course_funnel_computes_completion_rates(student, sample_course):
+    enrollment = CourseService.enroll_student(student=student, course=sample_course)
+    first_lesson = sample_course.modules.first().lessons.order_by("position").first()
+    CourseService.mark_lesson_complete(enrollment=enrollment, lesson=first_lesson)
+    funnel = get_course_funnel(sample_course)
+    assert funnel[0]["completion_rate_pct"] == 100.0
+    assert funnel[1]["completion_rate_pct"] == 0.0
