@@ -39,7 +39,7 @@ class CourseQAConsumer(AsyncJsonWebsocketConsumer):
             body = (content.get("body") or "").strip()
             if not body:
                 return
-            saved = await self._persist_message(self.scope["user"], body)
+            saved = await self._persist_message(self.scope["user"], body[:1500])
             await self.channel_layer.group_send(
                 self.group_name,
                 {"type": "qa.message", "message": saved},
