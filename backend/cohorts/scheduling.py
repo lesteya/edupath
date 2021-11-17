@@ -23,3 +23,7 @@ def evaluate_submission_timeliness(*, due_date: date, submitted_date: date, grac
     if submitted_date <= due_date + timedelta(days=grace_days):
         return "grace_period"
     return "late"
+
+
+def remaining_seats(*, max_seats: int, enrolled_count: int) -> int:
+    return max_seats - enrolled_count
