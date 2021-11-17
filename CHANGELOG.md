@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.0] - 2021-09-14
+
+- Add live WebSocket Q&A rooms with Redis presence tracking via Django Channels.
+- Add Nginx WebSocket upgrade proxy configuration and React `useRoomSocket` hook.
+
 ## [1.0.0] - 2021-06-18
 
 - First release with courses, syllabus player, auto-graded quizzes, and React Query UI.
