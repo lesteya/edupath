@@ -20,3 +20,8 @@ def compute_track_completion(*, track: str, completed_slugs: Set[str]) -> float:
         return 0.0
     done = sum(1 for slug in ordered if slug in completed_slugs)
     return round((done / len(ordered)) * 100.0, 1)
+
+
+def missing_prerequisites(*, course_slug: str, prerequisites_map: Dict[str, List[str]], completed_slugs: Set[str]) -> List[str]:
+    required = prerequisites_map.get(course_slug, [])
+    return [req for req in required if req not in completed_slugs]
