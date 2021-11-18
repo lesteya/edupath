@@ -25,3 +25,7 @@ def leave_room(course_slug: str, username: str) -> List[str]:
     ordered = sorted(members)
     cache.set(_room_key(course_slug), ordered, timeout=PRESENCE_TTL_SECONDS)
     return ordered
+
+
+def list_room_members(course_slug: str) -> List[str]:
+    return list(cache.get(_room_key(course_slug)) or [])
