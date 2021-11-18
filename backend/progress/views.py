@@ -15,3 +15,9 @@ class StudentSummaryView(APIView):
 
 class CourseFunnelView(APIView):
     permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request, course_slug: str):
+        course = Course.objects.filter(slug=course_slug).first()
+        if not course:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        return Response({"course_slug": course_slug, "funnel": get_course_funnel(course)})
