@@ -4,7 +4,7 @@ from typing import List
 
 from django.core.cache import cache
 
-PRESENCE_TTL_SECONDS = 120
+PRESENCE_TTL_SECONDS = 240
 
 
 def _room_key(course_slug: str) -> str:
