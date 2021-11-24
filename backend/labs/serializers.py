@@ -19,3 +19,9 @@ class CodingLabSerializer(serializers.ModelSerializer):
     def get_visible_cases(self, obj):
         qs = obj.test_cases.filter(is_hidden=False)
         return VisibleTestCaseSerializer(qs, many=True).data
+
+
+class LabSubmissionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LabSubmission
+        fields = ["id", "lab", "status", "passed_cases", "total_cases", "runtime_ms", "created_at"]
