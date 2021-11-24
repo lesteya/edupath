@@ -62,3 +62,12 @@ export interface QAMessageItem {
   is_pinned: boolean;
   created_at: string;
 }
+
+export interface StudentSummary {
+  enrolled_courses: number;
+  completed_courses: number;
+  completed_lessons: number;
+  current_streak: number;
+  longest_streak: number;
+  active_days: number;
+}
