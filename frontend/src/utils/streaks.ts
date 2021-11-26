@@ -7,7 +7,7 @@ export function formatDuration(minutes: number): string {
 
 export function computeCompletionPercent(done: number, total: number): number {
   if (total <= 0) return 0;
-  return Math.round((done / total) * 100);
+  return Math.min(100, Math.round((done / total) * 100));
 }
 
 export function formatStreakLabel(days: number): string {
