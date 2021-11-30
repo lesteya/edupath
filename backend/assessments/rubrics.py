@@ -29,3 +29,15 @@ def evaluate_rubric(criteria: List[RubricCriterion], scores: Dict[str, float]) -
 
     pct = round((weighted_sum / total_weight) * 100.0, 2)
     return {"weighted_percent": pct, "passed": pct >= 70.0, "breakdown": breakdown}
+
+
+def normalize_letter_grade(percent: float) -> str:
+    if percent >= 90.0:
+        return "A"
+    if percent >= 80.0:
+        return "B"
+    if percent >= 70.0:
+        return "C"
+    if percent >= 60.0:
+        return "D"
+    return "F"
