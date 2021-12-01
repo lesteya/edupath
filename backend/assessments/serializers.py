@@ -23,3 +23,9 @@ class QuizDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Quiz
         fields = ["id", "title", "time_limit_minutes", "pass_score_percent", "max_attempts", "questions"]
+
+
+class QuizSubmissionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuizSubmission
+        fields = ["id", "quiz", "attempt_number", "earned_points", "max_points", "score_percent", "passed", "submitted_at"]
