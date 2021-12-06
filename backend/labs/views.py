@@ -25,3 +25,9 @@ class CodingLabViewSet(viewsets.ReadOnlyModelViewSet):
             total_cases=lab.test_cases.count(),
         )
         return Response(LabSubmissionSerializer(sub).data, status=status.HTTP_202_ACCEPTED)
+
+    @action(detail=True, methods=["get"])
+    def submissions(self, request, pk=None):
+        lab = self.get_object()
+        qs = LabSubmission.objects.filter(lab=lab, student=request.user)[:20]
+        return Response(LabSubmissionSerializer(qs, many=True).data)
