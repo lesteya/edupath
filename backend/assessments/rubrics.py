@@ -22,7 +22,7 @@ def evaluate_rubric(criteria: List[RubricCriterion], scores: Dict[str, float]) -
     weighted_sum = 0.0
     breakdown = {}
     for c in criteria:
-        raw = float(scores.get(c.key, 0.0))
+        raw = max(0.0, min(float(scores.get(c.key, 0.0)), c.max_score))
         ratio = raw / c.max_score if c.max_score > 0 else 0.0
         weighted_sum += ratio * c.weight
         breakdown[c.key] = round(ratio * 100.0, 1)
