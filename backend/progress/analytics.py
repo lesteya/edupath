@@ -50,3 +50,18 @@ def get_course_funnel(course: Course) -> List[dict]:
             }
         )
     return rows
+
+
+def get_student_summary(student) -> dict:
+    enrollments = list(Enrollment.objects.filter(student=student).select_related("course"))
+    dates = [
+        dt.date()
+        for dt in LessonCompletion.objects.filter(enrollment__student=student).values_list("completed_at", flat=True)
+    ]
+    streak = calculate_study_streak(dates, today=date.today())
+    return {
+        "enrolled_courses": len(enrollments),
+        "completed_courses": sum(1 for e in enrollments if e.status == Enrollment.STATUS_COMPLETED),
+        "completed_lessons": len(dates),
+        **streak,
+    }
