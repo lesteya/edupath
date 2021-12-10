@@ -6,3 +6,42 @@ on:
   pull_request:
     branches: [main]
 
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:13-alpine
+        env:
+          POSTGRES_DB: edupath
+          POSTGRES_USER: edupath
+          POSTGRES_PASSWORD: edupath
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:6-alpine
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-python@v2
+        with:
+          python-version: "3.9"
+      - run: pip install -r backend/requirements-dev.txt
+      - run: flake8 --max-line-length=115 backend
+      - env:
+          POSTGRES_HOST: localhost
+          REDIS_URL: redis://localhost:6379/0
+        run: cd backend && pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@v2
+        with:
+          node-version: "16"
+      - run: cd frontend && npm ci
+      - run: cd frontend && npm run typecheck
+      - run: cd frontend && npm test -- --watchAll=false
+      - run: cd frontend && npm run build
