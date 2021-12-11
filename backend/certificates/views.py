@@ -54,3 +54,9 @@ class CertificateVerifyView(APIView):
                 "issued_at": cert.issued_at.isoformat(),
             }
         )
+
+
+def hmac_equals(a: str, b: str) -> bool:
+    import hmac
+
+    return hmac.compare_digest(a, b)
