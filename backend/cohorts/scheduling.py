@@ -26,4 +26,4 @@ def evaluate_submission_timeliness(*, due_date: date, submitted_date: date, grac
 
 
 def remaining_seats(*, max_seats: int, enrolled_count: int) -> int:
-    return max_seats - enrolled_count
+    return max(0, max_seats - enrolled_count)
