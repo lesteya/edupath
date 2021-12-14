@@ -13,7 +13,7 @@ class LearnerXP:
 
     @property
     def total_xp(self) -> int:
-        return self.lessons_completed * 25 + self.quizzes_passed * 60 + self.streak_days * 10
+        return self.lessons_completed * 25 + self.quizzes_passed * 60 + min(self.streak_days, 30) * 10
 
 
 def build_leaderboard(entries: List[LearnerXP], *, limit: int = 20) -> List[dict]:
