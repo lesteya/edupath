@@ -31,3 +31,21 @@ class CourseViewSet(viewsets.ReadOnlyModelViewSet):
         except ValueError as exc:
             return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
         return Response(EnrollmentSerializer(enrollment).data, status=status.HTTP_201_CREATED)
+
+    @action(
+        detail=True,
+        methods=["post"],
+        url_path="lessons/(?P<lesson_id>[0-9]+)/complete",
+        permission_classes=[permissions.IsAuthenticated],
+    )
+    def complete_lesson(self, request, slug=None, lesson_id=None):
+        course = self.get_object()
+        enrollment = Enrollment.objects.filter(student=request.user, course=course).first()
+        if not enrollment:
+            return Response({"detail": "Enroll before completing lessons."}, status=status.HTTP_403_FORBIDDEN)
+        lesson = Lesson.objects.filter(id=lesson_id, module__course=course).first()
+        if not lesson:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        spent = int(request.data.get("time_spent_seconds", 0) or 0)
+        summary = CourseService.mark_lesson_complete(enrollment=enrollment, lesson=lesson, time_spent_seconds=spent)
+        return Response(summary)
