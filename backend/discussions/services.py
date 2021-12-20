@@ -9,7 +9,7 @@ MENTION_RE = re.compile(r"@([a-zA-Z0-9_.-]{2,32})")
 
 
 def extract_mentions(text: str) -> Set[str]:
-    return {m.group(1) for m in MENTION_RE.finditer(text or "")}
+    return {m.group(1).lower() for m in MENTION_RE.finditer(text or "")}
 
 
 @transaction.atomic
