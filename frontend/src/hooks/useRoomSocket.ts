@@ -39,7 +39,7 @@ export function useRoomSocket(courseSlug: string) {
   }, [courseSlug]);
 
   const sendMessage = useCallback((body: string) => {
-    if (socketRef.current && socketRef.current.readyState === WebSocket.OPEN) {
+    if (socketRef.current && socketRef.current.readyState === WebSocket.OPEN && body.trim()) {
       socketRef.current.send(JSON.stringify({ action: "post_message", body: body.trim() }));
     }
   }, []);
