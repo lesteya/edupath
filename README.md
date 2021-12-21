@@ -49,3 +49,8 @@ make migrate
 - REST API: `http://localhost:8000/api/v1/`
 - WebSocket Q&A: `ws://localhost:8000/ws/courses/<slug>/qa/`
 
+## Documentation
+
+- [Architecture Overview](docs/architecture.md)
+- [Real-Time Q&A Rooms](docs/websockets.md)
+- [Quiz Grading Engine](docs/grading-engine.md)
