@@ -53,3 +53,11 @@ def test_course_funnel_computes_completion_rates(student, sample_course):
     funnel = get_course_funnel(sample_course)
     assert funnel[0]["completion_rate_pct"] == 100.0
     assert funnel[1]["completion_rate_pct"] == 0.0
+
+
+def test_presence_join_and_leave_room():
+    join_room("django-internals", "alice")
+    join_room("django-internals", "bob")
+    assert list_room_members("django-internals") == ["alice", "bob"]
+    leave_room("django-internals", "alice")
+    assert list_room_members("django-internals") == ["bob"]
