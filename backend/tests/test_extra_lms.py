@@ -42,3 +42,13 @@ def test_leaderboard_ranks_by_total_xp():
     assert board[0]["username"] == "ivan"
     assert board[0]["rank"] == 1
     assert board[1]["rank"] == 2
+
+
+def test_qa_sanitization_and_rate_limiter():
+    assert sanitize_qa_message("  hello   world  ") == "hello world"
+    assert count_links("See https://docs.djangoproject.com and http://example.com") == 2
+    limiter = SlidingWindowRateLimiter(max_messages=2, window_seconds=10.0)
+    assert limiter.allow("u1", now=100.0) is True
+    assert limiter.allow("u1", now=101.0) is True
+    assert limiter.allow("u1", now=102.0) is False
+    assert limiter.allow("u1", now=111.0) is True
