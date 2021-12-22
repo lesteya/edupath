@@ -17,7 +17,7 @@ def export_roster_csv(rows: List[dict]) -> str:
 
 def classify_learner_pace(*, actual_percent: float, expected_percent: float) -> str:
     delta = actual_percent - expected_percent
-    if delta >= 0.0:
+    if delta >= -5.0:
         return "on_track"
     if delta >= -25.0:
         return "slightly_behind"
