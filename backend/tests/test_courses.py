@@ -18,3 +18,11 @@ def test_enroll_and_complete_all_lessons_completes_course(student, sample_course
     assert s2["course_completed"] is True
     enrollment.refresh_from_db()
     assert enrollment.status == Enrollment.STATUS_COMPLETED
+
+
+@pytest.mark.django_db
+def test_cannot_enroll_in_draft_course(student, sample_course):
+    sample_course.is_published = False
+    sample_course.save()
+    with pytest.raises(ValueError, match="unpublished"):
+        CourseService.enroll_student(student=student, course=sample_course)
