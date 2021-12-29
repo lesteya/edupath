@@ -51,3 +51,14 @@ def test_discussion_accept_reply_and_mentions(sample_course, instructor, student
     reply.refresh_from_db()
     assert thread.is_resolved is True
     assert reply.is_accepted_answer is True
+
+
+def test_roster_export_and_pace_classification():
+    raw = export_roster_csv(
+        [{"username": "alice", "email": "a@example.com", "status": "active", "completed_lessons": 4, "total_lessons": 10, "progress_percent": 40.0}]
+    )
+    rows = list(csv.DictReader(io.StringIO(raw)))
+    assert rows[0]["username"] == "alice"
+    assert classify_learner_pace(actual_percent=50, expected_percent=50) == "on_track"
+    assert classify_learner_pace(actual_percent=35, expected_percent=50) == "slightly_behind"
+    assert classify_learner_pace(actual_percent=10, expected_percent=50) == "at_risk"
