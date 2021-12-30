@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.0] - 2021-12-20
+
+- Add HMAC-signed completion certificates and public serial verification endpoint.
+- Add student study streak analytics and per-lesson drop-off funnel endpoint.
+
 ## [1.1.0] - 2021-09-14
 
 - Add live WebSocket Q&A rooms with Redis presence tracking via Django Channels.
